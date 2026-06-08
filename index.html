@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hành Trang Lên Lớp 5 - Luyện Tập Hè Toán & Tiếng Việt</title>
+  <meta name="description" content="Hệ thống bài tập ôn tập hè từ Lớp 4 lên Lớp 5 môn Toán và Tiếng Việt, bám sát bộ sách Kết nối tri thức - GDPT 2018.">
+  
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PRINT ONLY HEADER (Ẩn khi xem trên Web) -->
+  <div id="print-header" class="print-header">
+    <div id="print-header-content"></div>
+  </div>
+
+  <!-- WEB CONTENT -->
+  <!-- Banner tiêu đề chính -->
+  <header>
+    <div class="clouds"></div>
+    <h1>HÀNH TRANG LÊN LỚP 5 🚀</h1>
+    <p>Chương trình ôn tập hè môn Toán & Tiếng Việt - Lớp 4 lên Lớp 5</p>
+    <div class="school-tag">👩‍🏫 GVCN: <span class="teacher-highlight">Nguyễn Thị Thu Cúc</span> • 🏫 Lớp 4C • 📚 Sách Kết nối tri thức</div>
+  </header>
+
+  <div class="main-container">
+    
+    <!-- HỌ VÀ TÊN HỌC SINH -->
+    <div class="student-info-card" style="background: white; padding: 15px 20px; border-radius: 12px; margin-bottom: 25px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 15px; border: 1px dashed #cbd5e0;">
+      <span class="material-symbols-outlined" style="color: var(--primary-color); font-size: 24px;">person</span>
+      <label for="student-name" style="font-weight: bold; font-size: 0.95rem; color: var(--text-dark); white-space: nowrap;">Họ và tên học sinh:</label>
+      <input type="text" id="student-name" placeholder="Nhập đầy đủ Họ và Tên của học sinh để gửi bài cho cô..." style="flex-grow: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e0; font-size: 0.95rem; outline: none;" onchange="saveStudentName(this.value)">
+    </div>
+    
+    <!-- BẢN ĐỒ HÀNH TRÌNH ÔN TẬP (8 TUẦN) -->
+    <section class="journey-map">
+      <h3 class="journey-title">
+        <span class="material-symbols-outlined" style="color: var(--primary-color);">map</span>
+        Bản Đồ Chinh Phục Hè Lớp 5
+      </h3>
+      <div id="journey-grid" class="journey-grid">
+        <!-- Javascript tự động vẽ 8 trạm tuần ở đây -->
+      </div>
+    </section>
+
+    <!-- KHU VỰC BÀI TẬP VÀ TIỆN ÍCH -->
+    <div class="workspace-wrapper">
+      
+      <!-- BÊN TRÁI: KHU VỰC LÀM BÀI TẬP -->
+      <main class="homework-panel">
+        
+        <!-- Header thông tin tuần và chủ đề -->
+        <div class="week-header">
+          <div class="week-title-area">
+            <h2 id="display-week-title">Tuần 1: Khởi động hè rực rỡ</h2>
+            <div id="display-week-focus" class="week-focus">
+              <span class="material-symbols-outlined" style="font-size: 18px; vertical-align: middle;">menu_book</span>
+              Ôn tập số tự nhiên, danh từ và văn tả cây cối
+            </div>
+          </div>
+          <button id="print-btn" class="btn btn-outline print-header-btn">
+            <span class="material-symbols-outlined">print</span>
+            In Phiếu Đề
+          </button>
+        </div>
+
+        <!-- Các tab môn học -->
+        <div class="subject-tabs">
+          <button id="math-tab" class="subject-tab math-tab active">
+            <span class="material-symbols-outlined">calculate</span>
+            Trạm Toán Học
+          </button>
+          <button id="vn-tab" class="subject-tab vietnamese-tab">
+            <span class="material-symbols-outlined">edit_note</span>
+            Trạm Tiếng Việt
+          </button>
+        </div>
+
+        <!-- Nội dung bài tập Toán -->
+        <div id="math-content" class="subject-content active">
+          <div id="math-questions-list">
+            <!-- Câu hỏi toán được chèn động từ app.js -->
+          </div>
+        </div>
+
+        <!-- Nội dung bài tập Tiếng Việt -->
+        <div id="vietnamese-content" class="subject-content">
+          <div id="vn-questions-list">
+            <!-- Đoạn văn đọc hiểu và câu hỏi tiếng việt chèn từ app.js -->
+          </div>
+        </div>
+
+        <!-- Thanh điều khiển chân trang (Nộp bài, In bài) -->
+        <div class="action-bar" style="justify-content: flex-end;">
+          <button id="submit-btn" class="btn btn-primary">
+            <span class="material-symbols-outlined">assignment_turned_in</span>
+            Nộp Bài & Chấm Điểm
+          </button>
+        </div>
+
+      </main>
+
+      <!-- BÊN PHẢI: BẢNG THÀNH TÍCH & BẢNG NHÁP -->
+      <aside class="side-panel">
+        
+        <!-- Panel 1: Thống kê & Phần thưởng của Tuần -->
+        <div class="panel-card">
+          <h3 class="panel-card-title">
+            <span class="material-symbols-outlined" style="color: #4b86b4;">emoji_events</span>
+            Trạng Thái Ôn Tập
+          </h3>
+          
+          <div id="math-status-badge">
+            <!-- Trạng thái môn Toán -->
+          </div>
+
+          <div id="vn-status-badge">
+            <!-- Trạng thái môn Tiếng Việt -->
+          </div>
+
+          <!-- Tiến trình tổng thể (ProgressBar) -->
+          <div style="margin-top: 20px; border-top: 1px solid #edf2f7; padding-top: 15px;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px;">
+              <span>Tiến độ mùa hè:</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div style="width: 100%; height: 10px; background-color: #edf2f7; border-radius: 10px; overflow: hidden;">
+              <div id="progress-bar-fill" style="width: 0%; height: 100%; background: linear-gradient(90deg, #ff7b54, #2ec1ac); transition: width 0.4s ease;"></div>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-light); text-align: center; margin-top: 8px;">
+              Hãy hoàn thành cả 2 môn mỗi tuần để nhận Huy hiệu!
+            </p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Bảng nháp vẽ tại chỗ (Scribble Pad) -->
+        <div class="panel-card">
+          <h3 class="panel-card-title">
+            <span class="material-symbols-outlined" style="color: #ff7b54;">draw</span>
+            Bảng Vẽ Nháp
+          </h3>
+          <p style="font-size: 0.75rem; color: var(--text-light); margin-bottom: 10px; line-height: 1.3;">
+            Sử dụng chuột hoặc ngón tay để nháp nhanh các phép tính toán tại đây:
+          </p>
+          <canvas id="scratchpad" class="scratchpad-canvas"></canvas>
+          <div class="scratchpad-controls">
+            <button id="clear-pad-btn" class="pad-btn pad-clear">Xóa Nháp</button>
+            <span style="font-size: 0.75rem; color: var(--text-light); align-self: center;">Nháp tự do ✏️</span>
+          </div>
+        </div>
+
+        <!-- Panel 3: Góc Phụ Huynh (Locked) -->
+        <div class="panel-card parents-corner">
+          <h3 class="panel-card-title">
+            <span class="material-symbols-outlined" style="color: #b7791f;">family_restroom</span>
+            Góc Phụ Huynh
+          </h3>
+          
+          <!-- Trạng thái Khóa -->
+          <div id="parents-lock-screen" class="lock-screen">
+            <span class="material-symbols-outlined lock-icon">lock</span>
+            <p style="font-size: 0.8rem; color: #744210; padding: 0 10px;">
+              Mở khóa để xem đáp án chi tiết và hướng dẫn giải cho con.
+            </p>
+            <div class="lock-input-group">
+              <input type="password" id="lock-pass" class="lock-input" placeholder="Mã mở khóa...">
+              <button id="lock-submit" class="lock-btn">Mở</button>
+            </div>
+          </div>
+
+          <!-- Trạng thái Mở khóa -->
+          <div id="parents-unlocked" class="unlocked-content">
+            <p style="font-size: 0.85rem; color: #276749; font-weight: 600; display: flex; align-items: center; gap: 5px; margin-bottom: 10px;">
+              <span class="material-symbols-outlined" style="color: #38a169;">lock_open</span>
+              Đã mở khóa Đáp án!
+            </p>
+            <button id="reset-progress-btn" style="width: 100%; padding: 8px 12px; background-color: var(--error-color); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background-color 0.2s;" onmouseover="this.style.backgroundColor='#c53030'" onmouseout="this.style.backgroundColor='var(--error-color)'">
+              <span class="material-symbols-outlined" style="font-size: 18px;">restart_alt</span> Đặt lại & Làm lại Tuần này
+            </button>
+            <div style="max-height: 300px; overflow-y: auto; padding-right: 5px;" id="parents-answers-container">
+              <!-- Đáp án 8 tuần hiển thị tại đây -->
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Hộp thông báo nhanh (Toast) -->
+  <div id="toast-alert" class="custom-alert">Nộp bài thành công!</div>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
